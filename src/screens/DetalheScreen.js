@@ -18,8 +18,8 @@ const livroMock = {
 };
 
 // TODO: adicionar { route, navigation } como parametros
-export default function DetalheScreen() {
-  // TODO: const { titulo, demais parametros} = route?.params ?? livroMock;
+export default function DetalheScreen({ route, navigation }) {
+  const { titulo, genero, editora, nota, sinopse } = route?.params ?? livroMock;
 
   const [isSalvo, setIsSalvo] = useState(false);
 
@@ -56,8 +56,15 @@ export default function DetalheScreen() {
           style={[styles.botao, isSalvo && styles.botaoAtivo]}
           onPress={() => {
             if (!isSalvo) {
-              navigation.navigate("nome da tela", {
-                // novoLivro: {dados do livro},
+              navigation.navigate("Lista", {
+                novoLivro: {
+                  titulo: "Sem Coração",
+                  genero: "Romance",
+                  editora: "Marissa Mayer",
+                  nota: "10/10",
+                  sinopse:
+                    "Catherine vive na cidade das maravilha e tem sua mão prometida ao rei de copas. No entanto ela acaba se apaixonando pelo bobo da corte Jack.",
+                },
               });
             }
             setIsSalvo((prev) => !prev);

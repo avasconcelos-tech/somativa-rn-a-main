@@ -20,15 +20,15 @@ const livrosMock = [
 ];
 
 // TODO: adicionar { route } como parametro da funcao
-export default function ListaScreen() {
+export default function ListaScreen({ route }) {
   const [itensSalvos, setItensSalvos] = useState(livrosMock);
 
   // TODO: utilizar useEffect para observar route.params e adicionar o novo livro ao estado da lista
-  // useEffect(() => {
-  //   if (route.params?.novoLivro) {
-  //     setItensSalvos(...);
-  //   }
-  // }, [... colocar a variavel de estado]);
+  useEffect(() => {
+    if (route.params?.novoLivro) {
+      setItensSalvos((prev) => [...prev, route.params.novoLivro]);
+    }
+  }, [route.params?.novoLivro]);
 
   return (
     <SafeAreaView style={styles.container}>
