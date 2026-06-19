@@ -38,7 +38,7 @@ export default function ListaScreen({ route }) {
 
       <FlatList
         data={itensSalvos}
-        keyExtractor={(item) => item.id.toString()}
+        keyExtractor={(item) => item.toString()}
         renderItem={({ item }) => (
           <CardLivro
             titulo={item.titulo}

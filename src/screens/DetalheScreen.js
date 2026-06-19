@@ -58,12 +58,7 @@ export default function DetalheScreen({ route, navigation }) {
             if (!isSalvo) {
               navigation.navigate("Lista", {
                 novoLivro: {
-                  titulo: "Sem Coração",
-                  genero: "Romance",
-                  editora: "Marissa Mayer",
-                  nota: "10/10",
-                  sinopse:
-                    "Catherine vive na cidade das maravilha e tem sua mão prometida ao rei de copas. No entanto ela acaba se apaixonando pelo bobo da corte Jack.",
+                  titulo, genero, editora, nota, sinopse
                 },
               });
             }
